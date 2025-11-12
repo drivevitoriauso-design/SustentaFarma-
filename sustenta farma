@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reciclando com Emojis 🌎💚</title>
+<style>
+  body {
+    background: linear-gradient(180deg, #b5f2d2, #e3ffe6);
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    color: #3b7a57;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 2px #a4d4ae;
+  }
+
+  .area {
+    margin-top: 30px;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+
+  .emoji {
+    font-size: 4rem;
+    cursor: grab;
+    transition: transform 0.2s;
+  }
+
+  .emoji:active {
+    transform: scale(1.2);
+  }
+
+  #mensagem {
+    margin-top: 40px;
+    font-size: 1.8rem;
+    color: #2e633d;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  .planta {
+    font-size: 5rem;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .regar {
+    animation: regarPlanta 2s ease-in-out forwards;
+  }
+
+  @keyframes regarPlanta {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    30% { transform: translateY(-20px) rotate(-15deg); opacity: 1; }
+    70% { transform: translateY(10px) rotate(15deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(0); opacity: 1; }
+  }
+
+  .gota {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0;
+    animation: cair 1.5s linear forwards;
+  }
+
+  @keyframes cair {
+    0% { transform: translateY(-20px); opacity: 1; }
+    100% { transform: translateY(40px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Jogue o lixo na coleta 🚮 e veja a mágica acontecer! ✨</h1>
+
+  <div class="area">
+    <div id="lixo" class="emoji" draggable="true">🗑️</div>
+    <div id="coleta" class="emoji">🚮</div>
+  </div>
+
+  <div id="mensagem">🌿 Parabéns! Você ajudou o planeta 💧🌎</div>
+  <div id="planta" class="planta">🪴</div>
+
+  <script>
+    const lixo = document.getElementById('lixo');
+    const coleta = document.getElementById('coleta');
+    const mensagem = document.getElementById('mensagem');
+    const planta = document.getElementById('planta');
+
+    coleta.addEventListener('dragover', (e) => e.preventDefault());
+
+    coleta.addEventListener('drop', () => {
+      lixo.style.display = 'none';
+      mensagem.style.opacity = 1;
+      planta.style.opacity = 1;
+      planta.classList.add('regar');
+
+      // Efeito de gotas 💧
+      for (let i = 0; i < 5; i++) {
+        const gota = document.createElement('div');
+        gota.classList.add('gota');
+        gota.textContent = '💧';
+        gota.style.left = `${50 + i * 10}px`;
+        gota.style.top = `${-20}px`;
+        document.body.appendChild(gota);
+
+        setTimeout(() => gota.remove(), 1500);
+      }
+    });
+  </script>
+
+</body>
+</html>
